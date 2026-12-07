@@ -31,6 +31,7 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
+                api(project.dependencies.platform(libs.coroutines.bom))
                 implementation(libs.coroutines.core)
             }
         }
@@ -42,12 +43,14 @@ kotlin {
         }
         jvmMain {
             dependencies {
+                api(project.dependencies.platform(libs.slf4j.bom))
                 api(libs.slf4j.api)
             }
         }
         jvmTest {
             dependencies {
                 implementation(kotlin("test-junit"))
+                api(project.dependencies.platform(libs.slf4j.bom))
                 implementation(libs.slf4j.simple)
             }
         }

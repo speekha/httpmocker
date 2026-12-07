@@ -36,9 +36,11 @@ tasks.withType<KotlinCompile>().configureEach {
 }
 
 dependencies {
+    implementation(platform(libs.coroutines.bom))
     implementation(libs.coroutines.core)
 
     // Logs
+    implementation(platform(libs.slf4j.bom))
     implementation(libs.slf4j.simple)
 
     // Local projects
@@ -52,16 +54,20 @@ dependencies {
     implementation(project(":sax-adapter"))
 
     // OkHttp
+    implementation(platform(libs.okhttp.bom))
     implementation(libs.okhttp)
 
     // Ktor
+    implementation(platform(libs.ktor.bom))
     implementation(libs.bundles.ktor)
     testImplementation(libs.kotlinx.serialization)
 
     // Jackson
+    testImplementation(platform(libs.jackson.bom))
     testImplementation(libs.bundles.jackson)
 
     // Junit
+    implementation(platform(libs.junit.bom))
     testImplementation(libs.bundles.junit)
     testRuntimeOnly(libs.junit.launcher)
 

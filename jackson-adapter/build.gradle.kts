@@ -36,6 +36,7 @@ dependencies {
 
     api(project(":mocker-core"))
 
+    api(platform(libs.jackson.bom))
     api(libs.bundles.jackson)
 }
 
