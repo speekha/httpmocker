@@ -40,7 +40,9 @@ kotlin {
     sourceSets {
         iosMain {
             dependencies {
+                implementation(project.dependencies.platform(libs.coroutines.bom))
                 implementation(libs.coroutines.core)
+                implementation(project.dependencies.platform(libs.ktor.bom))
                 implementation(libs.ktor.client.core)
                 // Darwin is the native iOS HTTP engine for Ktor (replaces JVM-only CIO)
                 implementation("io.ktor:ktor-client-darwin:${libs.versions.ktor.get()}")

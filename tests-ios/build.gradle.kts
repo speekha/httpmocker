@@ -37,9 +37,11 @@ kotlin {
         iosTest {
             dependencies {
                 implementation(kotlin("test"))
+                implementation(project.dependencies.platform(libs.coroutines.bom))
                 implementation(libs.coroutines.core)
 
                 // Ktor
+                implementation(project.dependencies.platform(libs.ktor.bom))
                 implementation(libs.bundles.ktor)
                 implementation(libs.kotlinx.serialization)
 

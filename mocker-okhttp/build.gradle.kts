@@ -32,6 +32,7 @@ tasks.withType<KotlinCompile>().configureEach {
 }
 
 dependencies {
+    api(platform(libs.okhttp.bom))
     api(libs.okhttp)
     implementation(libs.coroutines.core)
     api(project(":mocker-core"))

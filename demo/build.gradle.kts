@@ -96,6 +96,7 @@ android {
 
 dependencies {
     // Coroutines
+    implementation(platform(libs.coroutines.bom))
     implementation(libs.coroutines.core)
     implementation(libs.coroutines.android)
 
@@ -110,19 +111,21 @@ dependencies {
     testImplementation(libs.bundles.uniflow.test)
 
     // Jetpack Compose
-    implementation(libs.bundles.androidx.compose)
     implementation(platform(libs.compose.bom))
+    implementation(libs.bundles.androidx.compose)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
     // Retrofit
+    implementation(platform(libs.retrofit.bom))
     implementation(libs.retrofit)
 
     // Koin
     implementation(libs.koin.android)
 
     // Logging
+    implementation(platform(libs.slf4j.bom))
     implementation(libs.slf4j.android)
 
     // OkHttp flavor
@@ -134,6 +137,7 @@ dependencies {
     // Ktor flavor
     "ktorImplementation"(project(":mocker-ktor"))
     "ktorImplementation"(project(":kotlinx-adapter"))
+    "ktorImplementation"(platform(libs.ktor.bom))
     "ktorImplementation"(libs.ktor.client.android)
     "ktorImplementation"(libs.bundles.ktor)
     "ktorImplementation"(libs.kotlinx.serialization)
