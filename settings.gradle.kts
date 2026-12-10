@@ -26,6 +26,7 @@ plugins {
 }
 
 include(
+    ":mocker-bom",
     ":mocker-core",
     ":mocker-okhttp",
     ":mocker-ktor",
