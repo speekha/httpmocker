@@ -21,10 +21,6 @@ plugins {
 
 description = "Bom module of HttpMocker"
 
-javaPlatform {
-    allowDependencies()
-}
-
 val excludes = arrayOf("mocker-bom", "demo", "demo-ios", "tests", "tests-ios")
 
 dependencies {
