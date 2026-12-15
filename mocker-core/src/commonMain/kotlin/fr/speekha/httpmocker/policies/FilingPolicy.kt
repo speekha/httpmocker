@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -30,3 +30,11 @@ fun interface FilingPolicy {
      */
     fun getPath(request: HttpRequest): String
 }
+
+/**
+ * Joins path segments into a file path, using "index" as file name when the last segment is empty.
+ * @param fileType the extension to append to the file name
+ * @return the file path built from these segments
+ */
+internal fun List<String>.toFilePath(fileType: String): String =
+    joinToString("/") + if (last() == "") "index.$fileType" else ".$fileType"

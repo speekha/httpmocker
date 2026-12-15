@@ -20,8 +20,7 @@ plugins {
 }
 
 kotlin {
-    jvm {}
-
+    jvm()
     iosArm64()
     iosSimulatorArm64()
 

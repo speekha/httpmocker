@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -61,6 +61,16 @@ data class ResponseDescriptor(
             headers.sortedBy { it.name } == other.headers.sortedBy { it.name } &&
             body == other.body &&
             bodyFile == other.bodyFile
+
+    override fun hashCode(): Int {
+        var result = delay.hashCode()
+        result = 31 * result + code
+        result = 31 * result + mediaType.hashCode()
+        result = 31 * result + headers.hashCode()
+        result = 31 * result + body.hashCode()
+        result = 31 * result + bodyFile.hashCode()
+        return result
+    }
 }
 
 /**
