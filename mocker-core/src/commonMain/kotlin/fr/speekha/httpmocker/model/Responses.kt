@@ -58,7 +58,7 @@ data class ResponseDescriptor(
             delay == other.delay &&
             code == other.code &&
             mediaType == other.mediaType &&
-            headers.sortedBy { it.name } == other.headers.sortedBy { it.name } &&
+            headers.normalized() == other.headers.normalized() &&
             body == other.body &&
             bodyFile == other.bodyFile
 
@@ -66,7 +66,7 @@ data class ResponseDescriptor(
         var result = delay.hashCode()
         result = 31 * result + code
         result = 31 * result + mediaType.hashCode()
-        result = 31 * result + headers.hashCode()
+        result = 31 * result + headers.sumOf { it.hashCode() }
         result = 31 * result + body.hashCode()
         result = 31 * result + bodyFile.hashCode()
         return result

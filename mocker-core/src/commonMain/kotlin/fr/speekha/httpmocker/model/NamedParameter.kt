@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -31,3 +31,9 @@ data class NamedParameter(
      */
     val value: String? = null
 )
+
+/**
+ * Sorts parameters by name, then value, to allow order-independent comparisons.
+ */
+internal fun List<NamedParameter>.normalized(): List<NamedParameter> =
+    sortedWith(compareBy<NamedParameter> { it.name }.thenBy(nullsFirst()) { it.value })

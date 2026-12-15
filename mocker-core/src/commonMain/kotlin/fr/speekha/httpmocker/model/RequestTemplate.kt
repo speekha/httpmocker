@@ -75,8 +75,8 @@ data class RequestTemplate(
             host == other.host &&
             port == other.port &&
             path == other.path &&
-            headers.sortedBy { it.name } == other.headers.sortedBy { it.name } &&
-            params.sortedBy { it.name } == other.params.sortedBy { it.name } &&
+            headers.normalized() == other.headers.normalized() &&
+            params.normalized() == other.params.normalized() &&
             body == other.body
 
     override fun hashCode(): Int {
@@ -86,8 +86,8 @@ data class RequestTemplate(
         result = 31 * result + method.hashCode()
         result = 31 * result + host.hashCode()
         result = 31 * result + path.hashCode()
-        result = 31 * result + headers.hashCode()
-        result = 31 * result + params.hashCode()
+        result = 31 * result + headers.sumOf { it.hashCode() }
+        result = 31 * result + params.sumOf { it.hashCode() }
         result = 31 * result + body.hashCode()
         return result
     }
