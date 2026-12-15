@@ -16,7 +16,7 @@
 gradle = "9.5.3"
 kotlin = "2.5.0"
 koinAndroid = "4.2.2"
-ksp = "2.3.14"
+ksp = "2.3.15"
 coroutines = "1.11.0"
 jackson = "2.23.1"
 gson = "2.15.0"

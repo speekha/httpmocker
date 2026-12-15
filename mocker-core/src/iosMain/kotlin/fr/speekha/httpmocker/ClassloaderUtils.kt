@@ -16,7 +16,19 @@
 
 package fr.speekha.httpmocker
 
+import fr.speekha.httpmocker.io.IOException
+import fr.speekha.httpmocker.io.MockedNetworkException
 import fr.speekha.httpmocker.model.NetworkError
 
-@Suppress("TooGenericExceptionCaught")
-actual fun createException(error: NetworkError): Throwable = RuntimeException("${error.exceptionType}: ${error.message}")
+private val supportedExceptions: Map<String, (String?) -> Throwable> = mapOf(
+    "kotlin.Exception" to { message -> Exception(message) },
+    "kotlin.RuntimeException" to { message -> RuntimeException(message) },
+    "kotlin.IllegalStateException" to { message -> IllegalStateException(message) },
+    "kotlin.IllegalArgumentException" to { message -> IllegalArgumentException(message) },
+    "kotlin.UnsupportedOperationException" to { message -> UnsupportedOperationException(message) },
+    "fr.speekha.httpmocker.io.IOException" to { message -> IOException(message) }
+)
+
+actual fun createException(error: NetworkError): Throwable =
+    supportedExceptions[error.exceptionType]?.invoke(error.message)
+        ?: MockedNetworkException(error.exceptionType, error.message)
