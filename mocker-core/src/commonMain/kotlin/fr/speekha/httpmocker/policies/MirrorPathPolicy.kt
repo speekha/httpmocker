@@ -17,12 +17,13 @@
 package fr.speekha.httpmocker.policies
 
 import fr.speekha.httpmocker.io.HttpRequest
+import fr.speekha.httpmocker.serialization.JSON_FORMAT
 
 /**
  * Simple filing policy discarding host name, and matching file path with url path.
  */
 class MirrorPathPolicy(
-    private val fileType: String
+    private val fileType: String = JSON_FORMAT
 ) : FilingPolicy {
 
     override fun getPath(request: HttpRequest): String = request.pathSegments.toFilePath(fileType)

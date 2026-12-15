@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -27,7 +27,10 @@ import io.ktor.client.call.body
 import io.ktor.client.engine.cio.CIO
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.request.get
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
 import io.ktor.client.statement.HttpResponse
+import io.ktor.client.statement.bodyAsText
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.SerialName
@@ -89,6 +92,32 @@ class StaticMockTests :
                 val result: JsonObject = client.get(completeLocalUrl("/")).body()
                 Assertions.assertEquals(JsonObject("value"), result)
             }
+        }
+    }
+
+    @Nested
+    @DisplayName("Given an enabled mock interceptor")
+    inner class ByteArrayBody {
+
+        @ParameterizedTest(name = "Mapper: {0}")
+        @MethodSource("fr.speekha.httpmocker.client.TestWithServer#mappers")
+        @DisplayName(
+            "When a request body is sent as a byte array, " +
+                "then it should be matched as text"
+        )
+        fun `should match request body sent as byte array`(
+            title: String,
+            mapper: Mapper,
+            type: String
+        ) = runBlocking {
+            initFilingPolicy(type)
+            setupStaticConf(Mode.ENABLED, loadingLambda, mapper, null, filingPolicy)
+
+            val response = client.post(completeLocalUrl("/exact_body_matching")) {
+                setBody("azer1zere".encodeToByteArray())
+            }
+
+            Assertions.assertEquals("matched", response.bodyAsText())
         }
     }
 
