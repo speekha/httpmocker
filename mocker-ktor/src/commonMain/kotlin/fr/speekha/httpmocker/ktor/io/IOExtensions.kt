@@ -36,12 +36,11 @@ import io.ktor.http.headersOf
 import io.ktor.util.date.GMTDate
 import io.ktor.utils.io.ByteReadChannel
 import io.ktor.utils.io.core.toByteArray
-import io.ktor.utils.io.readAvailable
+import io.ktor.utils.io.toByteArray
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.withContext
 
 internal val dispatcherIO: CoroutineDispatcher = Dispatchers.IO
 
@@ -113,27 +112,6 @@ internal fun HttpResponseData.getMediaType(): MediaType? {
 }
 
 internal suspend fun HttpResponseData.readBody(): ByteArray = when (val content = body) {
-    is ByteReadChannel -> content.readAllBytes()
+    is ByteReadChannel -> content.toByteArray()
     else -> content.toString().toByteArray()
-}
-
-private const val READ_CHANNEL_CHUNKS = 1024
-
-internal suspend fun ByteReadChannel.readAllBytes(): ByteArray {
-    val data = mutableListOf<ByteArray>()
-    while (!isClosedForRead) {
-        transferChunk()?.let { data += it }
-    }
-    return ByteArray(data.sumOf { it.size }) {
-        data[it / READ_CHANNEL_CHUNKS][it % READ_CHANNEL_CHUNKS]
-    }
-}
-
-private suspend fun ByteReadChannel.transferChunk(): ByteArray? = withContext(dispatcherIO) {
-    val buffer = ByteArray(READ_CHANNEL_CHUNKS)
-    when (val length = readAvailable(buffer, 0, READ_CHANNEL_CHUNKS)) {
-        READ_CHANNEL_CHUNKS -> buffer
-        in 1 until READ_CHANNEL_CHUNKS -> buffer.copyOfRange(0, length)
-        else -> null
-    }
 }
