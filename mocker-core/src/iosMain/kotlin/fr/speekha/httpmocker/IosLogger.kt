@@ -20,27 +20,25 @@ import kotlin.reflect.KClass
 
 actual fun buildLogger(clazz: KClass<*>): Logger = IosLogger(clazz)
 
+/**
+ * iOS logger. Level filtering and output are defined by [LogConfiguration].
+ * The configuration is read for each message, so changes apply to loggers that already exist.
+ */
 class IosLogger(clazz: KClass<*>) : Logger {
 
     private val className = clazz.simpleName ?: "Unknown"
 
-    override fun debug(message: String) {
-        println("[DEBUG] $className: $message")
-    }
+    override fun debug(message: String) = log(LogLevel.DEBUG, message, null)
 
-    override fun info(message: String) {
-        println("[INFO] $className: $message")
-    }
+    override fun info(message: String) = log(LogLevel.INFO, message, null)
 
-    override fun warn(message: String) {
-        println("[WARN] $className: $message")
-    }
+    override fun warn(message: String) = log(LogLevel.WARN, message, null)
 
-    override fun error(message: String, exception: Throwable?) {
-        if (exception != null) {
-            println("[ERROR] $className: $message - ${exception.message}")
-        } else {
-            println("[ERROR] $className: $message")
+    override fun error(message: String, exception: Throwable?) = log(LogLevel.ERROR, message, exception)
+
+    private fun log(level: LogLevel, message: String, exception: Throwable?) {
+        if (level >= LogConfiguration.minLevel && level != LogLevel.NONE) {
+            LogConfiguration.output(level, className, message, exception)
         }
     }
 }

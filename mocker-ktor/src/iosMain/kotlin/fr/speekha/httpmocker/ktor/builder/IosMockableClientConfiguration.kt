@@ -16,6 +16,7 @@
 
 package fr.speekha.httpmocker.ktor.builder
 
+import fr.speekha.httpmocker.LogConfiguration
 import io.ktor.client.engine.HttpClientEngineConfig
 
 /**
@@ -24,6 +25,14 @@ import io.ktor.client.engine.HttpClientEngineConfig
  * [fr.speekha.httpmocker.io.IosFileAccessor], both defined in commonMain.
  */
 class IosMockableClientConfiguration<T : HttpClientEngineConfig> : MockableClientConfiguration<T>()
+
+/**
+ * Configures HttpMocker logs (minimum level and output).
+ * The logging configuration is global: it applies to all mockable clients.
+ */
+fun MockableClientConfiguration<*>.logging(block: LogConfiguration.() -> Unit) {
+    LogConfiguration.block()
+}
 
 actual fun <T : HttpClientEngineConfig> initConfiguration(): MockableClientConfiguration<T> =
     IosMockableClientConfiguration()
