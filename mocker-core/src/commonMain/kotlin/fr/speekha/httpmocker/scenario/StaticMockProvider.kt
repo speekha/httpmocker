@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -77,17 +77,7 @@ internal class StaticMockProvider(
 
     private fun loadResponseFromFile(request: HttpRequest, path: String): String? {
         logger.info("Loading response body from file: $path")
-        return loadFileContent(getRelativePath(filingPolicy.getPath(request), path))?.readAsString()
-    }
-
-    private fun getRelativePath(base: String, child: String): String =
-        concatenatePaths(base, child).cleanFolderList().joinToString("/")
-
-    private fun concatenatePaths(base: String, child: String) =
-        base.split("/").dropLast(1) + child.split("/")
-
-    private fun List<String>.cleanFolderList() = filterIndexed { index, segment ->
-        segment != ".." && (index == size - 1 || get(index + 1) != "..")
+        return loadFileContent(resolveRelativePath(filingPolicy.getPath(request), path))?.readAsString()
     }
 
     private fun throwError(error: NetworkError): Nothing = throw createException(error)
