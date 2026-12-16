@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,15 +17,14 @@
 package fr.speekha.httpmocker.policies
 
 import fr.speekha.httpmocker.io.HttpRequest
+import fr.speekha.httpmocker.serialization.JSON_FORMAT
 
 /**
  * Simple filing policy discarding host name, and matching file path with url path.
  */
 class MirrorPathPolicy(
-    private val fileType: String
+    private val fileType: String = JSON_FORMAT
 ) : FilingPolicy {
 
-    override fun getPath(request: HttpRequest): String = with(request.pathSegments) {
-        joinToString("/") + if (last() == "") "index.$fileType" else ".$fileType"
-    }
+    override fun getPath(request: HttpRequest): String = request.pathSegments.toFilePath(fileType)
 }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -42,65 +42,38 @@ class ConfigBuilder internal constructor(
 
     var recorder: RecorderBuilder? = null
 
-    /**
-     * {@inheritdoc}.
-     */
     override fun decodeScenarioPathWith(policy: FilingPolicy) {
         config += policy
     }
 
-    /**
-     * {@inheritdoc}.
-     */
     override fun loadFileWith(loading: FileLoader) {
         config = config.copy(openFile = wrapLoadingExceptions(loading))
     }
 
-    /**
-     * {@inheritdoc}.
-     */
     override fun useDynamicMocks(callback: RequestCallback) {
         dynamicCallbacks += callback
     }
 
-    /**
-     * {@inheritdoc}.
-     */
     override fun parseScenariosWith(objectMapper: Mapper) {
         config = config.copy(mapper = objectMapper)
     }
 
-    /**
-     * {@inheritdoc}.
-     */
     override fun recordScenariosIn(folder: FileAccessor, policy: FilingPolicy?) {
         recorder = RecorderBuilder(folder, policy)
     }
 
-    /**
-     * {@inheritdoc}.
-     */
     override fun failOnRecordingError(failOnError: Boolean) {
         config = config.copy(showSavingErrors = failOnError)
     }
 
-    /**
-     * {@inheritdoc}.
-     */
     override fun addFakeNetworkDelay(delay: Long) {
         config = config.copy(simulatedDelay = delay)
     }
 
-    /**
-     * {@inheritdoc}.
-     */
     override fun setMode(mode: Mode) {
         config.mode = mode
     }
 
-    /**
-     * {@inheritdoc}.
-     */
     override fun buildConfig(): Config =
         config.copy(providers = buildProviders(), requestWriter = buildRecorder())
 

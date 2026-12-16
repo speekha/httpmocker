@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -75,8 +75,22 @@ data class RequestTemplate(
             host == other.host &&
             port == other.port &&
             path == other.path &&
-            headers.sortedBy { it.name } == other.headers.sortedBy { it.name } &&
-            params.sortedBy { it.name } == other.params.sortedBy { it.name }
+            headers.normalized() == other.headers.normalized() &&
+            params.normalized() == other.params.normalized() &&
+            body == other.body
+
+    override fun hashCode(): Int {
+        var result = exactMatch.hashCode()
+        result = 31 * result + port.hashCode()
+        result = 31 * result + protocol.hashCode()
+        result = 31 * result + method.hashCode()
+        result = 31 * result + host.hashCode()
+        result = 31 * result + path.hashCode()
+        result = 31 * result + headers.sumOf { it.hashCode() }
+        result = 31 * result + params.sumOf { it.hashCode() }
+        result = 31 * result + body.hashCode()
+        return result
+    }
 }
 
 /**

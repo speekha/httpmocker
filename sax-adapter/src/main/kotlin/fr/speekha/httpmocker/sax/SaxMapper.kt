@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,12 +25,13 @@ class SaxMapper : Mapper {
 
     override val supportedFormat: String = XML_FORMAT
 
-    private val parser = SAXParserFactory.newInstance().newSAXParser()
-
-    private val handler: ScenarioHandler = ScenarioHandler()
-
+    /**
+     * SAX parsers and handlers are stateful and not thread-safe (neither is SAXParserFactory),
+     * so a new set is created for each call.
+     */
     override fun deserialize(payload: String): List<Matcher>? {
-        parser.parse(payload.byteInputStream(), handler)
+        val handler = ScenarioHandler()
+        SAXParserFactory.newInstance().newSAXParser().parse(payload.byteInputStream(), handler)
         return handler.getScenarios()
     }
 

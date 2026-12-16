@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -27,7 +27,5 @@ class ServerSpecificPolicy(
 ) : FilingPolicy {
 
     override fun getPath(request: HttpRequest): String =
-        with(listOf(request.host) + request.pathSegments) {
-            joinToString("/") + if (last() == "") "index.$fileType" else ".$fileType"
-        }
+        (listOf(request.host) + request.pathSegments).toFilePath(fileType)
 }

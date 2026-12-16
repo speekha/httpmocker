@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -30,7 +30,7 @@ import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpProtocolVersion
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.Url
-import io.ktor.http.content.ByteArrayContent
+import io.ktor.http.content.OutgoingContent
 import io.ktor.http.content.TextContent
 import io.ktor.http.headersOf
 import io.ktor.util.date.GMTDate
@@ -89,7 +89,7 @@ private fun Headers.toModel() = entries().flatMap { (key, values) ->
 private fun HttpRequestData.readBody() = when (val content = body) {
     is EmptyContent -> null
     is TextContent -> content.text
-    is ByteArrayContent -> content.bytes().contentToString()
+    is OutgoingContent.ByteArrayContent -> content.bytes().decodeToString()
     else -> body.toString()
 }
 
