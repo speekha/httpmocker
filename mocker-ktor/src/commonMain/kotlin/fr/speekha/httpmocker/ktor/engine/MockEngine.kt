@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -40,7 +40,7 @@ class MockEngine(
 
     private val logger = getLogger()
 
-    private val internalConf: Config = config.buildConfig()
+    private var internalConf: Config = config.buildConfig()
 
     private val responder = MockResponder(
         internalConf.providers,
@@ -61,7 +61,7 @@ class MockEngine(
             if (value == Mode.RECORD && forbidRecord) {
                 error(NO_RECORDER_ERROR)
             } else {
-                internalConf.mode = value
+                internalConf = internalConf.copy(mode = value)
             }
         }
 
