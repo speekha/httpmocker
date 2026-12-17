@@ -80,8 +80,4 @@ internal constructor(
         Mode.MIXED -> responder.mockResponseOrNull(request) ?: chain.execute()
         Mode.RECORD -> recorder?.recordCall(chain) ?: error(RECORD_NOT_SUPPORTED_ERROR)
     }
-
-    interface OnModeChangeListener {
-        fun onModeChanged(newMode: Mode)
-    }
 }

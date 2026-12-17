@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -20,13 +20,13 @@ import fr.speekha.httpmocker.io.RequestWriter
 import io.ktor.client.request.HttpRequestData
 import io.ktor.client.request.HttpResponseData
 
-class Recorder(
+internal class Recorder(
     private val writer: RequestWriter,
     private val executor: suspend (HttpRequestData) -> HttpResponseData
 ) {
 
     suspend fun executeAndRecordCall(request: HttpRequestData): HttpResponseData {
-        val (response, record) = executeCall(request)
+        val [response, record] = executeCall(request)
         writer.saveFiles(record)
         return proceedWithCallResult(record, response)
     }
