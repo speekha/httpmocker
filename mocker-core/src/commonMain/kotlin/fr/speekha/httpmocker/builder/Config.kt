@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,26 +25,23 @@ import fr.speekha.httpmocker.serialization.Mapper
 /**
  * Builder to instantiate an interceptor.
  */
-data class Config internal constructor(
-    val filingPolicy: List<FilingPolicy>,
-    val openFile: FileLoader?,
-    val mapper: Mapper?,
-    val simulatedDelay: Long,
-    var mode: Mode,
-    val showSavingErrors: Boolean,
-    val providers: List<ScenarioProvider>,
-    val requestWriter: RequestWriter?
+data class Config(
+    val filingPolicy: List<FilingPolicy> = emptyList(),
+    val openFile: FileLoader? = null,
+    val mapper: Mapper? = null,
+    val simulatedDelay: Long = 0,
+    val mode: Mode = Mode.DISABLED,
+    val showSavingErrors: Boolean = false,
+    val providers: List<ScenarioProvider> = emptyList(),
+    val requestWriter: RequestWriter? = null
 ) {
-    constructor() : this(
-        filingPolicy = emptyList(),
-        openFile = null,
-        mapper = null,
-        simulatedDelay = 0,
-        mode = Mode.DISABLED,
-        showSavingErrors = false,
-        providers = emptyList(),
-        requestWriter = null
+    operator fun plus(policy: FilingPolicy) = Config(
+        filingPolicy + policy,
+        openFile, mapper,
+        simulatedDelay,
+        mode,
+        showSavingErrors,
+        providers,
+        requestWriter
     )
-
-    operator fun plus(policy: FilingPolicy) = copy(filingPolicy = filingPolicy + policy)
 }

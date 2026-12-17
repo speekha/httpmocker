@@ -71,7 +71,7 @@ class ConfigBuilder internal constructor(
     }
 
     override fun setMode(mode: Mode) {
-        config.mode = mode
+        config = config.copy(mode = mode)
     }
 
     override fun buildConfig(): Config =
