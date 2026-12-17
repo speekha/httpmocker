@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -16,6 +16,8 @@
 
 package fr.speekha.httpmocker.serialization
 
+const val SCENARIOS = "scenarios"
+const val CASE = "case"
 const val REQUEST = "request"
 const val RESPONSE = "response"
 const val ERROR = "error"
