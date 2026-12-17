@@ -2,7 +2,7 @@
 
 ![Maven Central Version](https://img.shields.io/maven-central/v/fr.speekha.httpmocker/mocker-core)
 [![GitHub license](https://img.shields.io/badge/license-Apache%20License%202.0-blue.svg?style=flat)](https://www.apache.org/licenses/LICENSE-2.0)
-[![Kotlin](https://img.shields.io/badge/kotlin-2.4.21-blue.svg?logo=kotlin)](http://kotlinlang.org)
+[![Kotlin](https://img.shields.io/badge/kotlin-2.5.0-blue.svg?logo=kotlin)](http://kotlinlang.org)
 [![HacktoberFest](https://badgen.net/badge/hacktoberfest/friendly)](https://hacktoberfest.digitalocean.com/)
 
 [![CI](https://github.com/speekha/httpmocker/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/speekha/httpmocker/actions/workflows/ci.yml?query=branch%3Adevelop)
@@ -132,8 +132,9 @@ also bypass that dependency altogether if you don't plan on using static mocks o
 
 * HttpMocker is a mocking library for third party HTTP clients. It depends on:
   * **OkHttp** (v5.5.1 for JVM/Android) when using mocker-okhttp
-  * **Ktor** (v3.6.1 for all platforms) when using mocker-ktor
-* It also uses **SLF4J API** for logging (JVM only).
+  * **Ktor** (v3.6.2 for all platforms) when using mocker-ktor
+* It also uses **SLF4J API** for logging (JVM/Android only; iOS has its own configurable logger, see 
+[Logging on iOS](#logging-on-ios)).
 * JSON parsers depend on their respective external libraries: Jackson, Gson, Moshi, or KotlinX serialization (the latter works on all platforms).
 
 ### Proguard rules
@@ -332,6 +333,34 @@ let recordFolder = documents.appendingPathComponent("recorded").path
 Note that the Kotlin builder (`mockableHttpClient` and its configuration lambdas) cannot be called directly from Swift. 
 Configure the client in your shared Kotlin code and expose whatever your app needs (for instance, a method to change 
 the mode) through a small Kotlin class. The `demo-ios` app shows an example of this with its `GithubDemo` class.
+
+#### Logging on iOS
+
+On JVM and Android, HttpMocker logs through SLF4J. On iOS, logs are handled by a `LogConfiguration` object that 
+defines:
+* `minLevel`: messages below this level are discarded. Levels are `DEBUG`, `INFO`, `WARN` (default), `ERROR`, and 
+`NONE` to disable logs completely.
+* `output`: the function receiving log messages. By default, messages are printed to the standard output (with the 
+stack trace of the exception, if any). It can be replaced to forward logs to `NSLog`, `os_log` or any logging library.
+
+It can be set in the `mockableHttpClient` builder with a `logging` section:
+
+```kotlin
+val client = mockableHttpClient(Darwin) {
+    logging {
+        minLevel = LogLevel.DEBUG
+        output = { level, tag, message, exception ->
+            NSLog("%@", "[$level] $tag: $message ${exception?.message.orEmpty()}")
+        }
+    }
+    mock {
+        // ...
+    }
+}
+```
+
+*NB: This configuration is global: it applies to every mockable client in the process, and the last value set wins. 
+It can also be changed directly through `LogConfiguration` at any time.*
 
 ### General use
 
