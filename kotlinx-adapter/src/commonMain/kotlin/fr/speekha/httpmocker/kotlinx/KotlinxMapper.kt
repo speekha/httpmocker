@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,7 +23,6 @@ import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.jsonArray
-import kotlinx.serialization.modules.EmptySerializersModule
 import fr.speekha.httpmocker.kotlinx.model.Matcher as JsonMatcher
 
 /**
@@ -44,14 +43,10 @@ class KotlinxMapper(
 
     private val adapter = Json {
         encodeDefaults = false
-        prettyPrint = true
         ignoreUnknownKeys = false
         isLenient = false
         prettyPrint = true
         prettyPrintIndent = " "
-        useArrayPolymorphism = false
-        classDiscriminator = "type"
-        serializersModule = EmptySerializersModule()
     }
 
     override fun deserialize(payload: String): List<Matcher> =
