@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,6 +22,7 @@ import fr.speekha.httpmocker.model.NetworkError
 import fr.speekha.httpmocker.model.RequestTemplate
 import fr.speekha.httpmocker.model.ResponseDescriptor
 import fr.speekha.httpmocker.serialization.BODY
+import fr.speekha.httpmocker.serialization.CASE
 import fr.speekha.httpmocker.serialization.CODE
 import fr.speekha.httpmocker.serialization.DELAY
 import fr.speekha.httpmocker.serialization.ERROR
@@ -37,13 +38,14 @@ import fr.speekha.httpmocker.serialization.PORT
 import fr.speekha.httpmocker.serialization.PROTOCOL
 import fr.speekha.httpmocker.serialization.REQUEST
 import fr.speekha.httpmocker.serialization.RESPONSE
+import fr.speekha.httpmocker.serialization.SCENARIOS
 import fr.speekha.httpmocker.serialization.URL
 
-internal fun List<Matcher>.toXml() = XML_PREFACE + writeTags("scenarios", 0) {
+internal fun List<Matcher>.toXml() = XML_PREFACE + writeTags(SCENARIOS, 0) {
     toXml { it.toXml(1) }
 }
 
-private fun Matcher.toXml(indent: Int): String = writeTags("case", indent) {
+private fun Matcher.toXml(indent: Int): String = writeTags(CASE, indent) {
     val subIndent = indent + 1
     writeTagList(
         request.toXml(subIndent),

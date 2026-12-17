@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -30,9 +30,18 @@ import fr.speekha.httpmocker.sax.builders.RequestBuilder
 import fr.speekha.httpmocker.sax.builders.ResponseBuilder
 import fr.speekha.httpmocker.sax.builders.ScenariosBuilder
 import fr.speekha.httpmocker.sax.builders.UrlBuilder
+import fr.speekha.httpmocker.serialization.BODY
+import fr.speekha.httpmocker.serialization.CASE
+import fr.speekha.httpmocker.serialization.ERROR
+import fr.speekha.httpmocker.serialization.HEADER
+import fr.speekha.httpmocker.serialization.PARAM
+import fr.speekha.httpmocker.serialization.REQUEST
+import fr.speekha.httpmocker.serialization.RESPONSE
+import fr.speekha.httpmocker.serialization.SCENARIOS
+import fr.speekha.httpmocker.serialization.URL
 import org.xml.sax.Attributes
 import org.xml.sax.helpers.DefaultHandler
-import java.util.*
+import java.util.LinkedList
 
 class ScenarioHandler : DefaultHandler() {
 
@@ -66,15 +75,15 @@ class ScenarioHandler : DefaultHandler() {
         parent: NodeBuilder?,
         attributes: Attributes?
     ): NodeBuilder = when (qName) {
-        "scenarios" -> scenarios
-        "case" -> CaseBuilder(scenarios)
-        "request" -> RequestBuilder(parent as CaseBuilder, attributes)
-        "response" -> ResponseBuilder(parent as CaseBuilder, attributes)
-        "error" -> ErrorBuilder(parent as CaseBuilder, attributes)
-        "url" -> UrlBuilder(parent as RequestBuilder, attributes)
-        "header" -> HeaderBuilder(parent as NodeWithHeaders, attributes)
-        "param" -> ParamBuilder(parent as UrlBuilder, attributes)
-        "body" -> BodyBuilder(parent as NodeWithBody, attributes)
+        SCENARIOS -> scenarios
+        CASE -> CaseBuilder(scenarios)
+        REQUEST -> RequestBuilder(parent as CaseBuilder, attributes)
+        RESPONSE -> ResponseBuilder(parent as CaseBuilder, attributes)
+        ERROR -> ErrorBuilder(parent as CaseBuilder, attributes)
+        URL -> UrlBuilder(parent as RequestBuilder, attributes)
+        HEADER -> HeaderBuilder(parent as NodeWithHeaders, attributes)
+        PARAM -> ParamBuilder(parent as UrlBuilder, attributes)
+        BODY -> BodyBuilder(parent as NodeWithBody, attributes)
         else -> error("Unkown tag $qName")
     }
 
