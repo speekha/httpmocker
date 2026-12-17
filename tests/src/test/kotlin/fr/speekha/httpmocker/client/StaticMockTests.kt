@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -36,7 +36,6 @@ import fr.speekha.httpmocker.policies.FilingPolicy
 import fr.speekha.httpmocker.policies.SingleFilePolicy
 import fr.speekha.httpmocker.serialization.Mapper
 import io.ktor.http.HttpStatusCode
-import io.ktor.http.headers
 import io.mockk.clearAllMocks
 import io.mockk.confirmVerified
 import io.mockk.every
@@ -57,7 +56,7 @@ import java.io.IOException
 import kotlin.system.measureTimeMillis
 
 @Suppress("UNUSED_PARAMETER")
-@DisplayName("Static Mocks with Ktor")
+@DisplayName("Static Mocks")
 abstract class StaticMockTests<Response : Any, Client : Any> : HttpClientTester<Response, Client> {
 
     protected var loadingLambda: (String) -> StreamReader? =
