@@ -19,6 +19,4 @@ package fr.speekha.httpmocker.webview.builder
 import fr.speekha.httpmocker.okhttp.MockResponseInterceptor
 import fr.speekha.httpmocker.webview.MockWebViewClient
 
-fun MockResponseInterceptor.mockWebViewClient(): MockWebViewClient = MockWebViewClient(this).also {
-    it.mode = mode
-}
+fun MockResponseInterceptor.mockWebViewClient(): MockWebViewClient = MockWebViewClient(this)
