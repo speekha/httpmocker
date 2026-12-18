@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -94,6 +94,12 @@ interface HttpClientTester<Response : Any, Client : Any> {
     )
 
     fun completeLocalUrl(url: String): String
+
+    /**
+     * Releases the test server. Must be called after each test: the test classes are created
+     * for every test and only delegate to the server owner, so JUnit never sees its own lifecycle.
+     */
+    fun shutdownServer()
 
     suspend fun assertResponseBody(expected: String, response: Response)
     suspend fun assertResponseBodyStartsWith(expected: String, response: Response)
