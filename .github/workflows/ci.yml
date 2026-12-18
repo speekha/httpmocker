@@ -127,9 +127,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup-build
       - name: Build
-        run: ./gradlew demo:assembleDebug --stacktrace
+        run: ./gradlew demo:assembleRelease --stacktrace
       - name: Lint
-        run: ./gradlew demo:lintOkhttpDebug demo:lintKtorDebug --stacktrace
+        run: ./gradlew demo:lintOkhttpRelease demo:lintKtorRelease --stacktrace
       - uses: actions/upload-artifact@v4
         if: always()
         with:
