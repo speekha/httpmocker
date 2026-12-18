@@ -19,6 +19,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 plugins {
     id("org.jetbrains.kotlin.jvm")
     alias(libs.plugins.ksp)
+    id("httpmocker.publish")
 }
 
 java {
@@ -39,4 +40,3 @@ dependencies {
     ksp(libs.moshi.codegen)
 }
 
-apply(from = "../gradle/publish.gradle")
