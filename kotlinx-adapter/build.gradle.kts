@@ -17,6 +17,7 @@
 plugins {
     id("org.jetbrains.kotlin.multiplatform")
     id("org.jetbrains.kotlin.plugin.serialization")
+    id("httpmocker.publish")
 }
 
 kotlin {
@@ -41,4 +42,3 @@ kotlin {
     }
 }
 
-apply(from = "../gradle/publish.gradle")

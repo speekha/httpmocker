@@ -112,6 +112,9 @@ junit-launcher = { module = "org.junit.platform:junit-platform-launcher" }
 # MockK
 mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
 
+# Publishing (used by the buildSrc convention plugin)
+vanniktech-publish-plugin = { module = "com.vanniktech:gradle-maven-publish-plugin", version.ref = "vanniktechPublish" }
+
 # Compose
 compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
 

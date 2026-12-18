@@ -18,6 +18,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     id("com.android.library")
+    id("httpmocker.publish")
 }
 
 android {
@@ -55,4 +56,3 @@ tasks.matching { it.name == "javaDocReleaseGeneration" }.configureEach {
     enabled = false
 }
 
-apply(from = "../gradle/publish.gradle")

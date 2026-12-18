@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,6 +18,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     id("org.jetbrains.kotlin.jvm")
+    id("httpmocker.publish")
 }
 
 java {
@@ -40,4 +41,3 @@ dependencies {
     api(libs.bundles.jackson)
 }
 
-apply(from = "../gradle/publish.gradle")
