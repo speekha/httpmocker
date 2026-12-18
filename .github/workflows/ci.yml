@@ -2,7 +2,8 @@ name: CI
 
 on:
   push:
-    branches: [develop, main]
+    # TEMPORARY: feature/clean_code added to test snapshot publishing, remove before merging
+    branches: [develop, main, feature/clean_code]
   pull_request:
 
 concurrency:
@@ -219,7 +220,8 @@ jobs:
   publish-snapshot:
     name: Publish snapshot
     needs: [test, quality, ios]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+    # TEMPORARY: feature/clean_code added to test snapshot publishing, remove before merging
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/feature/clean_code')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

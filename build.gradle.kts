@@ -17,24 +17,9 @@
 import io.gitlab.arturbosch.detekt.Detekt
 import io.gitlab.arturbosch.detekt.extensions.DetektExtension
 
-buildscript {
-    repositories {
-        google()
-        mavenCentral()
-        maven { url = uri("https://plugins.gradle.org/m2/") }
-    }
-
-    dependencies {
-        classpath(libs.gradle)
-        classpath(libs.kotlin.gradle)
-        classpath(libs.kotlin.serialization)
-    }
-}
-
 plugins {
     alias(libs.plugins.detekt)
 
-    alias(libs.plugins.vanniktechPublish) apply false
     alias(libs.plugins.ksp) apply false
 }
 

@@ -16,6 +16,7 @@
 
 plugins {
     id("java-platform")
+    id("httpmocker.publish")
 }
 
 
@@ -33,4 +34,3 @@ dependencies {
     }
 }
 
-apply(from = "../gradle/publish.gradle")
