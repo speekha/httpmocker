@@ -14,6 +14,9 @@
  * limitations under the License.
  */
 
+import io.gitlab.arturbosch.detekt.Detekt
+import io.gitlab.arturbosch.detekt.extensions.DetektExtension
+
 buildscript {
     repositories {
         google()
@@ -68,4 +71,29 @@ tasks.register("downloadDependencies") {
     }
 }
 
-apply(from = "gradle/detekt.gradle")
+subprojects {
+    apply(plugin = "io.gitlab.arturbosch.detekt")
+
+    dependencies {
+        "detektPlugins"("io.gitlab.arturbosch.detekt:detekt-formatting:1.23.8")
+    }
+
+    configure<DetektExtension> {
+        config.setFrom(files("$rootDir/detekt.yml"))
+        buildUponDefaultConfig = false
+        // Scan every source set (JVM, Android flavors and KMP: commonMain, jvmMain, iosMain, *Test...)
+        source.setFrom(fileTree("src") { include("**/*.kt") })
+    }
+
+    tasks.withType<Detekt>().configureEach {
+        autoCorrect = project.findProperty("detektAutoCorrect") != "false"
+        reports {
+            xml.required.set(true)
+            xml.outputLocation.set(layout.buildDirectory.file("reports/detekt/detekt.xml"))
+            html.required.set(true)
+            html.outputLocation.set(layout.buildDirectory.file("reports/detekt/detekt.html"))
+            txt.required.set(false)
+            sarif.required.set(false)
+        }
+    }
+}
