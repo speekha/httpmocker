@@ -74,7 +74,7 @@ Supports JVM, Android, and iOS platforms.
 | Android demo app         | `demo/` (`okhttp` and `ktor` flavors)                     |
 | iOS demo app             | `demo-ios/` (Kotlin framework + Xcode project in `iosApp/`) |
 | Dependency versions      | `gradle/libs.versions.toml`                               |
-| Shared Gradle scripts    | `gradle/publish.gradle`, `gradle/detekt.gradle`, `gradle/coverage.gradle.kts` |
+| Shared Gradle scripts    | `gradle/publish.gradle`, `gradle/coverage.gradle.kts` (Detekt is configured in the root `build.gradle.kts`) |
 
 ## Contribution Workflow
 - `develop` is the main development branch; `main` holds releases

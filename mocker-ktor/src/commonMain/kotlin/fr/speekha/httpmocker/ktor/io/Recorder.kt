@@ -26,7 +26,7 @@ internal class Recorder(
 ) {
 
     suspend fun executeAndRecordCall(request: HttpRequestData): HttpResponseData {
-        val [response, record] = executeCall(request)
+        val (response, record) = executeCall(request)
         writer.saveFiles(record)
         return proceedWithCallResult(record, response)
     }
