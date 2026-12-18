@@ -60,6 +60,8 @@ android {
             isMinifyEnabled = false
         }
         getByName("release") {
+            // The demo is never published: sign with the debug key so the obfuscated APK can be installed and run.
+            signingConfig = signingConfigs.getByName("debug")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -81,10 +83,6 @@ android {
     buildFeatures {
         viewBinding = true
         compose = true
-    }
-
-    lint {
-        checkReleaseBuilds = false
     }
 
     packaging {
