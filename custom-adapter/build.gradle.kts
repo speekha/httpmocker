@@ -16,6 +16,7 @@
 
 plugins {
     id("org.jetbrains.kotlin.multiplatform")
+    id("httpmocker.publish")
 }
 
 kotlin {
@@ -39,4 +40,3 @@ kotlin {
     }
 }
 
-apply(from = "../gradle/publish.gradle")
