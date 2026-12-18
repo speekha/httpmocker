@@ -63,6 +63,11 @@ import java.util.Collections
 @Suppress("UNUSED_PARAMETER")
 abstract class RecordTests<Response : Any, Client : Any> : HttpClientTester<Response, Client> {
 
+    @AfterEach
+    fun stopServer() {
+        shutdownServer()
+    }
+
     @Nested
     @DisplayName("Given a mock interceptor with no recorder set")
     inner class NoRecorderSet {

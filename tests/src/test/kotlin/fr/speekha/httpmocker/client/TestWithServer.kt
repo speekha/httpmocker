@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -26,7 +26,6 @@ import fr.speekha.httpmocker.serialization.JsonFormatConverter
 import fr.speekha.httpmocker.withFile
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
-import org.junit.Before
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.params.provider.Arguments
 import java.util.stream.Stream
@@ -38,9 +37,9 @@ open class TestWithServer {
     private val mockServerBaseUrl: String
         get() = "http://127.0.0.1:${server.port}"
 
-    @Before
-    fun setUp() {
-        server.start()
+    // The server starts by itself when its port or URL is first requested.
+    fun shutdownServer() {
+        server.shutdown()
     }
 
     fun enqueueServerResponse(

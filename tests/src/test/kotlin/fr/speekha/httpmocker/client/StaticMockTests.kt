@@ -67,6 +67,7 @@ abstract class StaticMockTests<Response : Any, Client : Any> : HttpClientTester<
     @AfterEach
     fun cleanup() {
         clearAllMocks()
+        shutdownServer()
     }
 
     @Nested
