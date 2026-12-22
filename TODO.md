@@ -24,10 +24,6 @@ The items below are grouped by severity/category. None have been implemented yet
 
 - [ ] **`RequestCallback` cannot simulate `NetworkError`** (`mocker-core/src/commonMain/kotlin/fr/speekha/httpmocker/scenario/RequestCallback.kt`): The dynamic mock callback returns `ResponseDescriptor?`, making it impossible to mock a network error without throwing an exception directly. Consider returning `RequestResult?` (the sealed supertype that covers both `ResponseDescriptor` and `NetworkError`) to unify the API with static mocks.
 
-- [ ] **Hardcoded protocol versions differ between integrations**: OkHttp mocked responses are always `Protocol.HTTP_1_1` (`mocker-okhttp/src/main/kotlin/fr/speekha/httpmocker/okhttp/io/ResponseBuilder.kt`), Ktor mocked responses are always `HTTP_2_0` (`mocker-ktor/src/commonMain/kotlin/fr/speekha/httpmocker/ktor/io/IOExtensions.kt:72`). Consider making this configurable or at least consistent.
-
-- [ ] **`runBlocking` in OkHttp interceptor** (`mocker-okhttp/src/main/kotlin/fr/speekha/httpmocker/okhttp/MockResponseInterceptor.kt:71`): `runBlocking` on OkHttp's connection-pool threads can exhaust the thread pool under load. Consider using a dedicated coroutine dispatcher or making the interceptor truly synchronous where possible.
-
 - [ ] **`KotlinxMapper` deserialization is architecturally inconsistent**: `serialize` uses `kotlinx.serialization` encode facilities with the shadow `JsonMatcher` model; `deserialize` manually walks `JsonElement` trees without using the shadow model at all. Align both paths — either use full `kotlinx.serialization` decode on the shadow model, or use the manual element approach for both.
 
 ---
