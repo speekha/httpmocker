@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -102,7 +102,7 @@ class JavaApiTest extends OkHttpTests {
         @Nullable
         private ResponseDescriptor getResponseDescriptor(okhttp3.Request request) {
             if (request.url().encodedPath().contains("dynamic")) {
-                return new ResponseDescriptor(0L, 0, "text/plain", new ArrayList<>(), "dynamic", null);
+                return new ResponseDescriptor(0L, null, 0, "text/plain", new ArrayList<>(), "dynamic", null);
             } else {
                 return null;
             }
@@ -111,7 +111,7 @@ class JavaApiTest extends OkHttpTests {
         @Nullable
         private ResponseDescriptor getResponseDescriptor(HttpRequest request) {
             if (request.getPath().contains("dynamic")) {
-                return new ResponseDescriptor(0L, 0, "text/plain", new ArrayList<>(), "dynamic", null);
+                return new ResponseDescriptor(0L, null, 0, "text/plain", new ArrayList<>(), "dynamic", null);
             } else {
                 return null;
             }

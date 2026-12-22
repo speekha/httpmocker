@@ -78,7 +78,7 @@ private fun RequestTemplate.exactMatchAttribute() =
 private fun ResponseDescriptor.toXml(indentation: Int): String = writeTags(
     RESPONSE,
     indentation,
-    listOf(DELAY to delay, CODE to code, MEDIA_TYPE to mediaType)
+    listOf(DELAY to delay, PROTOCOL to protocol, CODE to code, MEDIA_TYPE to mediaType)
 ) {
     val subIndentation = indentation + 1
     writeTagList(

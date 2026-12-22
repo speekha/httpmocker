@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -71,6 +71,7 @@ internal fun RequestTemplate.toJson(indent: Int): String = writeObjectFields(
 internal fun ResponseDescriptor.toJson(indent: Int): String = writeObjectFields(
     indent,
     DELAY to delay.toString(),
+    PROTOCOL to protocol.wrap(),
     CODE to code.toString(),
     MEDIA_TYPE to mediaType.wrap(),
     HEADERS to "{\n        ${headers.joinToString(separator = ",\n        ") { it.toJson() }}\n      }",

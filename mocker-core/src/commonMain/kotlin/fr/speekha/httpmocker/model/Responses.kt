@@ -28,6 +28,13 @@ data class ResponseDescriptor(
      */
     val delay: Long = 0,
 
+
+    /**
+     * HTTP protocol version of the response (e.g. "HTTP/1.0", "HTTP/1.1", "HTTP/2.0").
+     * If null, each integration uses its own default (HTTP/1.1 for OkHttp, HTTP/2.0 for Ktor).
+     */
+    val protocol: String? = null,
+
     /**
      * HTTP response code
      */
@@ -56,6 +63,7 @@ data class ResponseDescriptor(
 
     override fun equals(other: Any?): Boolean = other is ResponseDescriptor &&
             delay == other.delay &&
+            protocol == other.protocol &&
             code == other.code &&
             mediaType == other.mediaType &&
             headers.normalized() == other.headers.normalized() &&
@@ -64,6 +72,7 @@ data class ResponseDescriptor(
 
     override fun hashCode(): Int {
         var result = delay.hashCode()
+        result = 31 * result + protocol.hashCode()
         result = 31 * result + code
         result = 31 * result + mediaType.hashCode()
         result = 31 * result + headers.sumOf { it.hashCode() }

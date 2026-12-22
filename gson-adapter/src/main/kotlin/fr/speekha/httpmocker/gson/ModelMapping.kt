@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -40,7 +40,7 @@ private fun JsonHeader.toModel() = NamedParameter(name, value)
 private fun HeaderAdapter.HeaderList?.toModel() = this?.map { it.toModel() } ?: emptyList()
 
 private fun JsonResponseDescriptor.toModel() = ResponseDescriptor(
-    delay, code, mediaType, headers.toModel(), body, bodyFile
+    delay, protocol, code, mediaType, headers.toModel(), body, bodyFile
 )
 
 private fun JsonNetworkError.toModel() = NetworkError(exceptionType, message)
@@ -60,6 +60,7 @@ private fun NamedParameter.fromModel() = JsonHeader(name, value)
 
 private fun ResponseDescriptor.fromModel() = JsonResponseDescriptor(
     delay,
+    protocol,
     code,
     mediaType,
     HeaderAdapter.HeaderList().apply {

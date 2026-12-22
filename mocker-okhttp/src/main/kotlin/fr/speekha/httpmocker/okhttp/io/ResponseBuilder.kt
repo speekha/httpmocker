@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -32,7 +32,7 @@ internal class ResponseBuilder(
 
     fun buildResponse(): Response = Response.Builder()
         .request(request)
-        .protocol(Protocol.HTTP_1_1)
+        .protocol(response.protocol?.let(::toOkHttpProtocol) ?: Protocol.HTTP_1_1)
         .code(response.code)
         .message(messageForHttpCode(response.code))
         .addHeaders(response)
@@ -46,6 +46,11 @@ internal class ResponseBuilder(
                 header(it.name, value)
             }
         }
+    }
+
+    private fun toOkHttpProtocol(protocol: String): Protocol = when (protocol.lowercase()) {
+        "http/2", "http/2.0" -> Protocol.HTTP_2
+        else -> Protocol.get(protocol.lowercase())
     }
 
     private fun loadResponseBody(response: ResponseDescriptor): ResponseBody =

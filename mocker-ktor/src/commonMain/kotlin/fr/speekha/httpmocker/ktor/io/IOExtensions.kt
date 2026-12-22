@@ -68,10 +68,16 @@ internal fun ResponseDescriptor.toKtorRequest() = HttpResponseData(
     statusCode = HttpStatusCode(code, messageForHttpCode(code)),
     requestTime = GMTDate(),
     headers = buildHeaders(),
-    version = HttpProtocolVersion.HTTP_2_0,
+    version = protocol?.let(::toKtorProtocol) ?: HttpProtocolVersion.HTTP_2_0,
     body = ByteReadChannel(body),
     callContext = Job() + dispatcherIO
 )
+
+private fun toKtorProtocol(protocol: String): HttpProtocolVersion = when (protocol.lowercase()) {
+    "h2", "h2_prior_knowledge" -> HttpProtocolVersion.HTTP_2_0
+    "quic" -> HttpProtocolVersion.QUIC
+    else -> HttpProtocolVersion.parse(protocol.uppercase())
+}
 
 private fun ResponseDescriptor.buildHeaders() = headersOf(*buildHeaderList().toTypedArray())
 

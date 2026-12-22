@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -31,6 +31,7 @@ import fr.speekha.httpmocker.serialization.DEFAULT_RESPONSE_CODE
 import fr.speekha.httpmocker.serialization.DELAY
 import fr.speekha.httpmocker.serialization.HEADERS
 import fr.speekha.httpmocker.serialization.MEDIA_TYPE
+import fr.speekha.httpmocker.serialization.PROTOCOL
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 internal data class ResponseDescriptor
@@ -38,6 +39,9 @@ internal data class ResponseDescriptor
 
     @JsonProperty(DELAY)
     val delay: Long = 0,
+
+    @JsonProperty(PROTOCOL)
+    val protocol: String? = null,
 
     @JsonProperty(CODE)
     val code: Int = DEFAULT_RESPONSE_CODE,

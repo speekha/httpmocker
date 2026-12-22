@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -30,6 +30,7 @@ class ResponseBuilder(
     NodeWithBody {
 
     private val delay: Long = attributes?.getValue("delay")?.toLong() ?: 0
+    private val protocol: String? = attributes?.getValue("protocol")
     private val code: Int = attributes?.getValue("code")?.toInt() ?: DEFAULT_RESPONSE_CODE
     private val mediatype: String = attributes?.getValue("media-type") ?: DEFAULT_MEDIA_TYPE
     override var body: String? = null
@@ -39,6 +40,7 @@ class ResponseBuilder(
     override fun build() = parent.setResponse(
         ResponseDescriptor(
             delay = delay,
+            protocol = protocol,
             code = code,
             mediaType = mediatype,
             headers = headers,

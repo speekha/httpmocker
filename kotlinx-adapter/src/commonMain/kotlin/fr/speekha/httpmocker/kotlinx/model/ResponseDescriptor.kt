@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,6 +22,7 @@ import fr.speekha.httpmocker.serialization.CODE
 import fr.speekha.httpmocker.serialization.DELAY
 import fr.speekha.httpmocker.serialization.HEADERS
 import fr.speekha.httpmocker.serialization.MEDIA_TYPE
+import fr.speekha.httpmocker.serialization.PROTOCOL
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import fr.speekha.httpmocker.model.ResponseDescriptor as Model
@@ -30,6 +31,8 @@ import fr.speekha.httpmocker.model.ResponseDescriptor as Model
 internal data class ResponseDescriptor(
     @SerialName(DELAY)
     val delay: Long? = null,
+    @SerialName(PROTOCOL)
+    val protocol: String? = null,
     @SerialName(CODE)
     val code: Int? = null,
     @SerialName(MEDIA_TYPE)
@@ -43,6 +46,7 @@ internal data class ResponseDescriptor(
 ) {
     constructor(model: Model) : this(
         model.delay,
+        model.protocol,
         model.code,
         model.mediaType,
         model.headers.map { KeyValue(it) },
