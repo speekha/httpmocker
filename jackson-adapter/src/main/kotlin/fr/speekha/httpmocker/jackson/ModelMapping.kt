@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -65,6 +65,7 @@ private fun NamedParameter.fromModel() = JsonParameter(name, value)
 
 private fun JsonResponseDescriptor.toModel() = ResponseDescriptor(
     delay = delay,
+    protocol = protocol,
     code = code,
     mediaType = mediaType,
     headers = headers.toModel(),
@@ -74,6 +75,7 @@ private fun JsonResponseDescriptor.toModel() = ResponseDescriptor(
 
 private fun ResponseDescriptor.fromModel() = JsonResponseDescriptor(
     delay = delay,
+    protocol = protocol,
     code = code,
     mediaType = mediaType,
     headers = headers.map { it.fromModel() },

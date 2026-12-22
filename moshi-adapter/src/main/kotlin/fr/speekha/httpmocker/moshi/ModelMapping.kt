@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -36,11 +36,11 @@ internal fun RequestTemplate.toJson() = JsonRequestDescriptor(
 )
 
 internal fun JsonResponseDescriptor.fromJson() = ResponseDescriptor(
-    delay, code, mediaType, headers.map { it.fromJson() }, body, bodyFile
+    delay, protocol, code, mediaType, headers.map { it.fromJson() }, body, bodyFile
 )
 
 internal fun ResponseDescriptor.toJson() = JsonResponseDescriptor(
-    delay, code, mediaType, headers.map { it.toJson() }, body, bodyFile
+    delay, protocol, code, mediaType, headers.map { it.toJson() }, body, bodyFile
 )
 
 internal fun JsonNetworkError.fromJson() = NetworkError(

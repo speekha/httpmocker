@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -71,6 +71,7 @@ private fun JsonElement.toRequest(): RequestTemplate = RequestTemplate(
 
 private fun JsonElement.toResponse(): ResponseDescriptor = ResponseDescriptor()
     .update(this, DELAY) { copy(delay = it.jsonPrimitive.long) }
+    .update(this, PROTOCOL) { copy(protocol = it.asNullableLiteral()) }
     .update(this, CODE) { copy(code = it.jsonPrimitive.int) }
     .update(this, MEDIA_TYPE) { copy(mediaType = it.asLiteral()) }
     .update(this, HEADERS) { copy(headers = it.toHeaders()) }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2019-2021 David Blanc
+ * Copyright 2019-2026 David Blanc
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,6 +25,7 @@ import fr.speekha.httpmocker.serialization.CODE
 import fr.speekha.httpmocker.serialization.DELAY
 import fr.speekha.httpmocker.serialization.HEADERS
 import fr.speekha.httpmocker.serialization.MEDIA_TYPE
+import fr.speekha.httpmocker.serialization.PROTOCOL
 
 internal class ResponseAdapter : BaseObjectAdapter<ResponseDescriptor>() {
 
@@ -35,6 +36,7 @@ internal class ResponseAdapter : BaseObjectAdapter<ResponseDescriptor>() {
         builder: ResponseDescriptor
     ): ResponseDescriptor = when (val field = reader.readFieldName()) {
         DELAY -> builder.copy(delay = reader.readLong())
+        PROTOCOL -> builder.copy(protocol = reader.readString())
         CODE -> builder.copy(code = reader.readInt())
         MEDIA_TYPE -> builder.copy(mediaType = reader.readString() ?: "")
         HEADERS -> builder.copy(headers = reader.readObject(ParamListAdapter()))
